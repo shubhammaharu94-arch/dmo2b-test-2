@@ -3,217 +3,322 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The eight original Glow Skin storefront design screens from Canva.">
+  <meta name="description" content="Glow Skin skincare. Explore the collection, ingredients and skincare routines.">
   <title>Glow Skin Storefront</title>
-  <style>
-    html { background: #fbf5ec; }
-    body { margin: 0; }
-    main { width: 100%; margin: 0 auto; }
-    section { margin: 0; position: relative; }
-    img { display: block; width: 100%; height: auto; }
-    .hotspot { position: absolute; padding: 0; border: 0; cursor: pointer; background: transparent; }
-    .hotspot:hover { box-shadow: inset 0 0 0 2px #884b37; }
-    .hotspot:focus-visible { outline: 3px solid #884b37; outline-offset: 2px; }
-    dialog { box-sizing: border-box; width: min(38rem, calc(100% - 2rem)); max-height: 85vh; overflow: auto; border: 1px solid #b99783; border-radius: .75rem; color: #2c201d; background: #fbf5ec; padding: 1.5rem; font: 1rem/1.5 system-ui, sans-serif; }
-    dialog::backdrop { background: #301d16a0; }
-    dialog h2 { font: 2rem/1.2 Georgia, serif; margin: .8rem 0; }
-    dialog button, dialog input { font: inherit; }
-    dialog button { cursor: pointer; border: 1px solid #8a5038; border-radius: .25rem; background: #fff8ee; color: #2c201d; padding: .4rem .7rem; }
-    dialog input { box-sizing: border-box; width: 100%; padding: .5rem; color: #2c201d; background: white; border: 1px solid #8a5038; }
-    dialog ul { padding-left: 1.2rem; }
-    dialog li { margin-block: .45rem; }
-    dialog li button { margin-left: .35rem; }
-    dialog form { text-align: right; }
-    dialog #panel-status:empty { display: none; }
-  </style>
+  <link rel="stylesheet" href="./storefront.css">
+  <link rel="preload" as="image" href="./assets/canva-hero.webp">
+  <script defer src="./storefront.js"></script>
 </head>
 <body>
-  <main aria-label="Glow Skin Storefront Canva mockup">
-    <section id="home"><img src="./assets/screen-01.png" alt="Glow Skin homepage. Care for every glow. Shop skincare, find your routine, or search products and ingredients."></section>
-    <section id="cleanse-and-treat"><img src="./assets/screen-02.png" loading="lazy" alt="Cleanse and Treat. Cleansing Oil £25, Cleansing Gel £20, Toner £18, Serum £32, and Booster £30."></section>
-    <section id="moisturise-and-protect"><img src="./assets/screen-03.png" loading="lazy" alt="Moisturise and Protect. Moisturiser £28, Anti-Ageing Cream £38, Night Cream £34, and Sunscreen £26."></section>
-    <section id="masks-and-eye-care"><img src="./assets/screen-04.png" loading="lazy" alt="Masks, Exfoliation and Eye Care. Face Mask £24, Face Scrub £22, Facial Peel £29, Under-Eye Cream £24, and Eye Patches £16."></section>
-    <section id="serum"><img src="./assets/screen-05.png" loading="lazy" alt="Serum product details. £32. Apply before moisturiser. Glycerin and hyaluronic acid are formula concepts, and the full ingredient list is pending."></section>
-    <section id="routine"><img src="./assets/screen-06.png" loading="lazy" alt="Routine and Our Story. Morning care includes cleansing, moisturising, and sunscreen. In the evening, cleanse and moisturise. Skin changes. Care can stay simple."></section>
-    <section id="journal"><img src="./assets/screen-07.png" loading="lazy" alt="Journal and customer reviews. A three-step morning routine, How to read an ingredient list, and Making time for skincare on busy days. Customer reviews coming soon."></section>
-    <section id="help"><img src="./assets/screen-08.png" loading="lazy" alt="Help, policies and social. Instagram, TikTok and Pinterest profile links are coming soon. Draft policies cover delivery, returns, privacy and terms."></section>
-  </main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shop-head">
+  <a class="brand" href="#home">Glow Skin</a>
+  <nav aria-label="Main navigation">
+    <a href="#cleanse-and-treat">Shop</a><a href="#routine">Routine</a><a href="#story">Our Story</a><a href="#journal">Journal</a>
+  </nav>
+  <div class="head-actions">
+    <button type="button" data-action="search">Search products or ingredients</button>
+    <button type="button" data-action="bag">Bag <span id="bag-count"></span></button>
+  </div>
+  <nav class="categories" aria-label="Product categories">
+    <a href="#cleanse-and-treat">All Skincare</a>
+    <button type="button" data-category="Cleanse">Cleanse</button>
+    <button type="button" data-category="Prep &amp; Treat">Prep &amp; Treat</button>
+    <button type="button" data-category="Moisturise">Moisturise</button>
+    <button type="button" data-category="Sun Care">Sun Care</button>
+    <button type="button" data-category="Masks &amp; Exfoliation">Masks &amp; Exfoliation</button>
+    <button type="button" data-category="Eye Care">Eye Care</button>
+  </nav>
+</header>
+<main id="main">
+<section class="home-hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Care for<br>every glow.</h1>
+    <p>Some days, three steps are enough. Make a little time for skin that feels like yours.</p>
+    <div class="hero-actions"><a class="primary" href="#cleanse-and-treat">Shop skincare</a><a class="secondary" href="#routine">Find your routine</a></div>
+  </div>
+  <div class="hero-photo" role="img" aria-label="Glow Skin skincare portrait and products in warm light"></div>
+</section>
+<section class="upper-catalogue" id="cleanse-and-treat" aria-labelledby="cleanse-and-treat-title" style="--catalogue-backdrop: url(./assets/MAHce_hXJGk.webp)">
+  <header class="upper-catalogue__head">
+    <p class="upper-catalogue__kicker">Shop</p>
+    <h2 id="cleanse-and-treat-title">Cleanse &amp; Treat</h2>
+    <p class="upper-catalogue__intro">Essential steps for a balanced, healthy-looking glow.</p>
+  </header>
+  <div class="upper-catalogue__grid">
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHcewzQO78.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="cleansing-oil" aria-label="View Cleansing Oil">
+        <img src="./assets/MAHcexzKCA0.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Cleansing Oil</span>
+          <span class="upper-catalogue__description">Oil cleanser for your first cleanse.</span>
+          <span class="upper-catalogue__price">£25</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce3h2E90.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="cleansing-gel" aria-label="View Cleansing Gel">
+        <img src="./assets/MAHce32w7jI.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Cleansing Gel</span>
+          <span class="upper-catalogue__description">Rinse-off gel for everyday cleansing.</span>
+          <span class="upper-catalogue__price">£20</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce4gebdw.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="toner" aria-label="View Toner">
+        <img src="./assets/MAHce6ryMu4.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Toner</span>
+          <span class="upper-catalogue__description">A light step after cleansing.</span>
+          <span class="upper-catalogue__price">£18</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce1IwvPs.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="serum" aria-label="View Serum">
+        <img src="./assets/MAHce7qCv9g.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Serum</span>
+          <span class="upper-catalogue__description">A lightweight daily layer.</span>
+          <span class="upper-catalogue__price">£32</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce6-k5qk.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="booster" aria-label="View Booster">
+        <img src="./assets/MAHce0CrJ0I.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Booster</span>
+          <span class="upper-catalogue__description">A targeted routine add-on.</span>
+          <span class="upper-catalogue__price">£30</span>
+        </span>
+      </button>
+    </article>
+  </div>
+</section>
+<section class="upper-catalogue" id="moisturise-and-protect" aria-labelledby="moisturise-and-protect-title" style="--catalogue-backdrop: url(./assets/MAHce1W___U.webp)">
+  <header class="upper-catalogue__head">
+    <p class="upper-catalogue__kicker">Shop</p>
+    <h2 id="moisturise-and-protect-title">Moisturise &amp; Protect</h2>
+    <p class="upper-catalogue__intro">Daily care to hydrate, nourish, and shield your glow.</p>
+  </header>
+  <div class="upper-catalogue__grid">
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce2NW2lM.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="moisturiser" aria-label="View Moisturiser">
+        <img src="./assets/MAHce3pXJWI.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Moisturiser</span>
+          <span class="upper-catalogue__description">Daily finishing cream.</span>
+          <span class="upper-catalogue__price">£28</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce5lAXOw.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="anti-ageing-cream" aria-label="View Anti-Ageing Cream">
+        <img src="./assets/MAHce-URWZo.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Anti-Ageing Cream</span>
+          <span class="upper-catalogue__description">A richer cream for skin as it changes.</span>
+          <span class="upper-catalogue__price">£38</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce7sDCoo.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="night-cream" aria-label="View Night Cream">
+        <img src="./assets/MAHcew4rvRI.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Night Cream</span>
+          <span class="upper-catalogue__description">A richer evening step.</span>
+          <span class="upper-catalogue__price">£34</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce34-3l8.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="sunscreen" aria-label="View Sunscreen">
+        <img src="./assets/MAHce1aN3E8.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Sunscreen</span>
+          <span class="upper-catalogue__description">Finish your morning skincare routine.</span>
+          <span class="upper-catalogue__price">£26</span>
+        </span>
+      </button>
+    </article>
+  </div>
+</section>
+<section class="upper-catalogue" id="masks-and-eye-care" aria-labelledby="masks-and-eye-care-title" style="--catalogue-backdrop: url(./assets/MAHce__OEG8.webp)">
+  <header class="upper-catalogue__head">
+    <p class="upper-catalogue__kicker">Shop</p>
+    <h2 id="masks-and-eye-care-title">Masks, Exfoliation &amp; Eye Care</h2>
+    <p class="upper-catalogue__intro">Targeted rituals for smoother, brighter-looking skin.</p>
+  </header>
+  <div class="upper-catalogue__grid">
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce3VuwPg.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="face-mask" aria-label="View Face Mask">
+        <img src="./assets/MAHce484KKc.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Face Mask</span>
+          <span class="upper-catalogue__description">A leave-on moment of care.</span>
+          <span class="upper-catalogue__price">£24</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce2rGsUQ.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="face-scrub" aria-label="View Face Scrub">
+        <img src="./assets/MAHcexNz54M.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Face Scrub</span>
+          <span class="upper-catalogue__description">A rinse-off exfoliating step.</span>
+          <span class="upper-catalogue__price">£22</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce70CneY.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="facial-peel" aria-label="View Facial Peel">
+        <img src="./assets/MAHceyJJNaI.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Facial Peel</span>
+          <span class="upper-catalogue__description">An occasional exfoliating treatment.</span>
+          <span class="upper-catalogue__price">£29</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHcewjfJUM.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="under-eye-cream" aria-label="View Under-Eye Cream">
+        <img src="./assets/MAHce0nax1g.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Under-Eye Cream</span>
+          <span class="upper-catalogue__description">Care for the skin around your eyes.</span>
+          <span class="upper-catalogue__price">£24</span>
+        </span>
+      </button>
+    </article>
+    <article class="upper-catalogue__card" style="--card-paper: url(./assets/MAHce1WEbuU.webp)">
+      <button type="button" class="upper-catalogue__product" data-product="eye-patches" aria-label="View Eye Patches">
+        <img src="./assets/MAHce0r2ffM.webp" alt="" loading="lazy" decoding="async">
+        <span class="upper-catalogue__card-copy">
+          <span class="upper-catalogue__name">Eye Patches</span>
+          <span class="upper-catalogue__description">A quick under-eye ritual.</span>
+          <span class="upper-catalogue__price">£16</span>
+        </span>
+      </button>
+    </article>
+  </div>
+</section>
+<section id="serum" class="lower-section lower-serum" aria-labelledby="serum-heading">
+  <img class="lower-scene" src="assets/serum-scene.webp" width="302" height="335" loading="lazy" alt="Glow Skin Serum in a frosted dropper bottle on a stone tray">
+  <div class="lower-serum-content">
+    <p class="lower-kicker">Serum</p>
+    <h2 id="serum-heading" class="lower-title">Lightweight<br>daily layer.</h2>
+    <p class="lower-intro">A lightweight step between cleansing and moisturising.</p>
+    <div class="lower-serum-detail">
+      <div class="lower-formula">
+        <h3>How to Use</h3>
+        <p>Apply before moisturiser.</p>
+        <h3>Formula Concept</h3>
+        <p>Glycerin and hyaluronic acid.</p>
+        <p class="lower-note">Full INCI pending approval.</p>
+        <h3>Ingredient Guide</h3>
+        <p>Glycerin and hyaluronic acid<br>are humectant examples.</p>
+        <p>Squalane is an emollient example.</p>
+        <p>Formulas pending.</p>
+      </div>
+      <div class="lower-serum-purchase">
+        <p class="lower-price">£32</p>
+        <button type="button" class="lower-bag-button" data-action="add-serum">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="routine" class="lower-section lower-routine" aria-labelledby="routine-heading">
+  <img class="lower-scene" src="assets/routine-scene.webp" width="247" height="335" loading="lazy" alt="Glow Skin bottles and tube beside a vase of olive branches on a stone tray">
+  <div class="lower-routine-content">
+    <p class="lower-kicker lower-serif-kicker">Glow Skin</p>
+    <h2 id="routine-heading" class="lower-title">Routine and Our Story</h2>
+    <div id="story" class="lower-story">
+      <h3>Skin changes. Care can stay simple.</h3>
+      <p>Glow Skin is built around a simple belief:<br>everyone deserves care that fits the skin they’re in.<br>We want to make skincare easier to understand at every age, with clear routines and space for real life.</p>
+    </div>
+    <div class="lower-routine-card" aria-labelledby="routine-card-heading">
+      <h3 id="routine-card-heading">A Routine That Fits Your Day</h3>
+      <div class="lower-routine-row">
+        <h4><span aria-hidden="true">☀</span> Morning</h4>
+        <div class="lower-routine-step"><span>Cleanse</span><small>Cleansing Oil</small><strong>£25</strong></div>
+        <span class="lower-arrow" aria-hidden="true">→</span>
+        <div class="lower-routine-step"><span>Moisturise</span><small>Moisturiser</small><strong>£28</strong></div>
+        <span class="lower-arrow" aria-hidden="true">→</span>
+        <div class="lower-routine-step"><span>Sunscreen</span><small>Sunscreen</small><strong>£26</strong></div>
+      </div>
+      <div class="lower-routine-row">
+        <h4><span aria-hidden="true">☾</span> Evening</h4>
+        <div class="lower-routine-step"><span>Cleanse</span><small>Cleansing Gel</small><strong>£20</strong></div>
+        <span class="lower-arrow" aria-hidden="true">→</span>
+        <div class="lower-routine-step"><span>Moisturise</span><small>Moisturiser</small><strong>£28</strong></div>
+        <div class="lower-routine-optional"><em>Optional</em><small>Add serum before moisturiser</small></div>
+      </div>
+    </div>
+    <p class="lower-routine-footer">Add one new product at a time.</p>
+  </div>
+</section>
+<section id="journal" class="lower-section lower-journal" aria-labelledby="journal-heading">
+  <div class="lower-journal-content">
+    <p class="lower-kicker">Journal</p>
+    <h2 id="journal-heading" class="lower-title">Journal and<br>customer reviews</h2>
+    <div class="lower-journal-grid">
+      <article>
+        <img src="assets/journal-routine.webp" width="105" height="118" loading="lazy" alt="Glow Skin dropper bottle with soft greenery behind it">
+        <div><h3><button type="button" data-article="0">A three-step<br>morning routine</button></h3><p>Simple essentials for a fresh, radiant start.</p></div>
+      </article>
+      <article>
+        <img src="assets/journal-ingredients.webp" width="105" height="118" loading="lazy" alt="Glow Skin squeeze tube on a stone tray">
+        <div><h3><button type="button" data-article="1">How to read an ingredient list</button></h3><p>Understand labels and choose with confidence.</p></div>
+      </article>
+      <article>
+        <img src="assets/journal-busy-days.webp" width="104" height="118" loading="lazy" alt="Glow Skin bottle beside a stone and folded cloth">
+        <div><h3><button type="button" data-article="2">Making time for skincare on busy days</button></h3><p>Practical ways to care for your skin, every day.</p></div>
+      </article>
+    </div>
+  </div>
+  <aside class="lower-reviews" aria-labelledby="reviews-heading">
+    <h3 id="reviews-heading">Real routines,<br>real voices.</h3>
+    <p>Customer reviews coming soon.<br>Verified customer stories will appear here.</p>
+  </aside>
+</section>
+<section id="help" class="lower-section lower-help" aria-labelledby="help-heading">
+  <img class="lower-scene" src="assets/help-scene.webp" width="187" height="335" loading="lazy" alt="Glow Skin Serum and Cleansing Gel on a ceramic dish">
+  <div class="lower-help-content">
+    <p class="lower-kicker">Help</p>
+    <h2 id="help-heading" class="lower-title">Help, policies<br>and social</h2>
+    <p class="lower-intro">We’re here to help. Clear updates coming soon.</p>
+    <div class="lower-help-grid">
+      <div class="lower-social">
+        <h3>Contact &amp; Social</h3>
+        <ul>
+          <li><span>Instagram</span><small>Profile links<br>coming soon</small></li>
+          <li><span>TikTok</span><small>Profile links<br>coming soon</small></li>
+          <li><span>Pinterest</span><small>Profile links<br>coming soon</small></li>
+        </ul>
+      </div>
+      <div class="lower-policies">
+        <h3>Draft Policies</h3>
+        <dl>
+          <div><dt>Delivery</dt><dd>Options, costs, regions and timelines to be confirmed.</dd></div>
+          <div><dt>Returns</dt><dd>Eligibility, window and process to be confirmed.</dd></div>
+          <div><dt>Privacy</dt><dd>Data use, storage and contact to be confirmed.</dd></div>
+          <div><dt>Terms</dt><dd>Seller details, payment and order terms to be confirmed.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
 <dialog id="store-panel" aria-labelledby="panel-title">
-    <form method="dialog"><button type="submit">Close</button></form>
-    <h2 id="panel-title" tabindex="-1"></h2>
-    <div id="panel-body"></div>
-    <p id="panel-status" role="status"></p>
-  </dialog>
-  <script>
-(() => {
-  'use strict';
-  const products = [
-    ['Cleansing Oil',25,'Oil cleanser for your first cleanse.', 'Cleanse'],
-    ['Cleansing Gel',20,'Rinse-off gel for everyday cleansing.', 'Cleanse'],
-    ['Toner',18,'A light step after cleansing.', 'Prep & Treat'],
-    ['Serum',32,'A lightweight step between cleansing and moisturising.', 'Prep & Treat'],
-    ['Booster',30,'A targeted routine add-on.', 'Prep & Treat'],
-    ['Moisturiser',28,'Daily finishing cream.', 'Moisturise'],
-    ['Anti-Ageing Cream',38,'A richer cream for skin as it changes.', 'Moisturise'],
-    ['Night Cream',34,'A richer evening step.', 'Moisturise'],
-    ['Sunscreen',26,'Finish your morning skincare routine.', 'Sun Care'],
-    ['Face Mask',24,'A leave-on moment of care.', 'Masks & Exfoliation'],
-    ['Face Scrub',22,'A rinse-off exfoliating step.', 'Masks & Exfoliation'],
-    ['Facial Peel',29,'An occasional exfoliating treatment.', 'Masks & Exfoliation'],
-    ['Under-Eye Cream',24,'Care for the skin around your eyes.', 'Eye Care'],
-    ['Eye Patches',16,'A quick under-eye ritual.', 'Eye Care']
-  ];
-  const articles = [
-    ['A three-step morning routine','Cleanse, moisturise, and finish with sunscreen. Keep the products you use most within reach.'],
-    ['How to read an ingredient list','Look for the full ingredient list, also called INCI. It helps you check for ingredients you prefer or avoid.'],
-    ['Making time for skincare on busy days','Choose the steps you can make time for. A short routine still gives you a moment to care for yourself.']
-  ];
-  const policies = [
-    ['Delivery','Options, costs, regions and timelines are to be confirmed.'],
-    ['Returns','Eligibility, the request window and the returns process are to be confirmed.'],
-    ['Privacy','Data use, storage and contact details are to be confirmed.'],
-    ['Terms','Seller details, payments and order terms are to be confirmed.']
-  ];
-  const dialog = document.querySelector('#store-panel');
-  const title = dialog.querySelector('h2');
-  const body = dialog.querySelector('#panel-body');
-  const status = dialog.querySelector('#panel-status');
-  const bag = new Map();
-  let opener;
-  function add(parent, tag, text) {
-    const el = document.createElement(tag);
-    if (text) el.textContent = text;
-    parent.append(el);
-    return el;
-  }
-  function button(parent, label, action) {
-    const el = add(parent, 'button', label);
-    el.type = 'button';
-    el.addEventListener('click', action);
-    return el;
-  }
-  function open(label, render) {
-    if (!dialog.open) opener = document.activeElement;
-    title.textContent = label;
-    body.replaceChildren();
-    status.textContent = '';
-    render(body);
-    if (!dialog.open) dialog.showModal();
-    (body.querySelector('input') || title).focus();
-  }
-  dialog.addEventListener('close', () => { if (opener) opener.focus(); });
-  function product(index) {
-    const [name, price, description] = products[index];
-    open(name, (panel) => {
-      add(panel, 'p', '£' + price + ' · Sample price');
-      add(panel, 'p', description);
-      if (index === 3) add(panel, 'p', 'How to use: Apply before moisturiser. Final usage directions are pending.');
-      add(panel, 'p', index === 3 ? 'Formula concept: glycerin and hyaluronic acid. Full INCI pending approval.' : 'Full ingredient list and usage directions are pending approval.');
-      button(panel, 'Add to bag', () => {
-        bag.set(index, (bag.get(index) || 0) + 1);
-        status.textContent = name + ' added. Quantity in bag: ' + bag.get(index) + '.';
-      });
-      button(panel, 'View bag', showBag);
-    });
-  }
-  function showBag() {
-    open('Your bag', (panel) => {
-      if (!bag.size) add(panel, 'p', 'Your bag is empty.');
-      else {
-        const list = add(panel, 'ul');
-        let total = 0;
-        for (const [index, quantity] of bag) {
-          const [name, price] = products[index];
-          total += price * quantity;
-          const row = add(list, 'li', name + ' × ' + quantity);
-          const remove = button(row, 'Remove one', () => {
-            if (quantity > 1) bag.set(index, quantity - 1);
-            else bag.delete(index);
-            showBag();
-          });
-          remove.setAttribute('aria-label', 'Remove one ' + name);
-        }
-        add(panel, 'p', 'Sample total £' + total);
-      }
-      add(panel, 'p', 'This preview does not accept orders or payments.');
-    });
-  }
-  function listProducts(category, search) {
-    open(search ? 'Search Glow Skin' : category, (panel) => {
-      const input = search ? add(panel, 'input') : null;
-      if (input) {
-        input.type = 'search';
-        input.placeholder = 'Search products or ingredients';
-        input.setAttribute('aria-label', input.placeholder);
-      }
-      const list = add(panel, 'ul');
-      const update = () => {
-        const term = input ? input.value.trim().toLowerCase() : '';
-        list.replaceChildren();
-        products.forEach(([name, price, description, group], index) => {
-          const terms = [name, description, group, index === 3 ? 'glycerin hyaluronic acid' : ''].join(' ').toLowerCase();
-          if ((search || group === category) && terms.includes(term)) {
-            button(add(list, 'li'), name + ' · £' + price, () => product(index));
-          }
-        });
-        if (!list.children.length) add(list, 'li', 'No matching products.');
-      };
-      if (input) input.addEventListener('input', update);
-      update();
-    });
-  }
-  function hotspot(sectionId, label, [x,y,w,h], action) {
-    const section = document.getElementById(sectionId);
-    const el = document.createElement(typeof action === 'string' ? 'a' : 'button');
-    el.className = 'hotspot';
-    el.setAttribute('aria-label', label);
-    el.title = label;
-    el.style.cssText = 'left:' + x/596*100 + '%;top:' + y/335*100 + '%;width:' + w/596*100 + '%;height:' + h/335*100 + '%';
-    if (typeof action === 'string') el.href = '#' + action;
-    else {
-      el.type = 'button';
-      el.addEventListener('click', action);
-    }
-    section.append(el);
-  }
-  const home = [
-    ['Glow Skin home',[12,9,75,20],'home'],['Shop',[113,7,25,15],'cleanse-and-treat'],
-    ['Routine',[408,7,34,15],'routine'],['Our Story',[454,7,40,15],'routine'],
-    ['Journal',[505,7,34,15],'journal'],['Bag',[551,7,25,15],showBag],
-    ['All Skincare',[115,23,37,16],'cleanse-and-treat'],
-    ['Search products or ingredients',[455,23,118,16],() => listProducts('',true)],
-    ['Shop skincare',[19,240,78,22],'cleanse-and-treat'],
-    ['Find your routine',[108,240,88,22],'routine']
-  ];
-  for (const [label, bounds, action] of home) hotspot('home',label,bounds,action);
-  const categoryLinks = [['Cleanse',155,34],['Prep & Treat',193,40],['Moisturise',240,34],['Sun Care',281,33],['Masks & Exfoliation',318,58],['Eye Care',389,33]];
-  for (const [name,x,width] of categoryLinks) hotspot('home',name,[x,23,width,16],() => listProducts(name,false));
-  const rows = [
-    ['cleanse-and-treat',0,107,214,[[17,109],[130,109],[243,109],[356,109],[469,109]]],
-    ['moisturise-and-protect',5,108,204,[[23,131],[159,136],[300,134],[439,133]]],
-    ['masks-and-eye-care',9,107,214,[[17,109],[130,109],[243,109],[356,109],[469,109]]]
-  ];
-  for (const [id,start,y,height,cards] of rows) cards.forEach(([x,width],offset) => {
-    const index = start + offset;
-    hotspot(id,'View ' + products[index][0],[x,y,width,height],() => index === 3 ? document.getElementById('serum').scrollIntoView() : product(index));
-  });
-  hotspot('serum','Add Serum to bag',[198,229,96,34],() => {
-    bag.set(3,(bag.get(3) || 0) + 1);
-    showBag();
-  });
-  hotspot('routine','Shop cleansers',[101,188,51,37],() => listProducts('Cleanse',false));
-  hotspot('routine','Shop moisturisers',[180,188,58,37],() => listProducts('Moisturise',false));
-  hotspot('routine','View Sunscreen',[265,188,63,37],() => product(8));
-  hotspot('routine','Shop evening cleansers',[101,243,51,38],() => listProducts('Cleanse',false));
-  hotspot('routine','Shop evening moisturisers',[180,243,58,38],() => listProducts('Moisturise',false));
-  hotspot('routine','View Serum',[246,240,83,40],'serum');
-  articles.forEach(([name,copy],index) => hotspot('journal',name,[20 + index*110,122,104,196],() => open(name,panel => add(panel,'p',copy))));
-  const policyBounds = [[219,178,187,27],[219,212,187,29],[219,249,187,29],[219,286,187,25]];
-  policies.forEach(([name,copy],index) => hotspot('help',name,policyBounds[index],() => open(name,panel => add(panel,'p',copy))));
-  for (const [name,y] of [['Instagram',175],['TikTok',217],['Pinterest',260]]) {
-    hotspot('help',name,[23,y,166,38],() => open(name,panel => add(panel,'p','Profile link coming soon.')));
-  }
-})();
-  </script>
+  <form method="dialog"><button type="submit">Close</button></form>
+  <h2 id="panel-title" tabindex="-1"></h2>
+  <div id="panel-body"></div>
+  <p id="panel-status" role="status"></p>
+</dialog>
 </body>
 </html>
